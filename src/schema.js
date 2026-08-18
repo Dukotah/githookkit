@@ -52,7 +52,11 @@ export function validateDataset(data) {
 
   const seen = new Set();
   data.hooks.forEach((hook, i) => {
-    const where = `hooks[${i}]${hook && hook.id ? ` (${hook.id})` : ''}`;
+    if (!hook || typeof hook !== 'object' || Array.isArray(hook)) {
+      errors.push(`hooks[${i}]: not an object`);
+      return;
+    }
+    const where = `hooks[${i}]${hook.id ? ` (${hook.id})` : ''}`;
 
     for (const field of REQUIRED_FIELDS) {
       if (

@@ -139,6 +139,18 @@ test('validateDataset rejects malformed input without throwing', () => {
   assert.ok(res.errors.some((e) => /duplicate id/.test(e)));
 });
 
+test('validateDataset never throws on non-object array elements (regression)', () => {
+  // A null/string/array element in hooks[] used to crash the `in` operator.
+  for (const bad of [null, 'x', 42, [], true]) {
+    let res;
+    assert.doesNotThrow(() => {
+      res = validateDataset({ hooks: [bad] });
+    });
+    assert.equal(res.ok, false);
+    assert.ok(res.errors.some((e) => /not an object/.test(e)));
+  }
+});
+
 test('validateDataset flags bad event/category/language/id', () => {
   const bad = {
     hooks: [

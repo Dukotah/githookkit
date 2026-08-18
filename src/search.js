@@ -37,8 +37,9 @@ export function scoreHook(hook, query) {
     if (fields.oneliner.includes(word)) wordScore += 5;
     if (fields.notes.includes(word)) wordScore += 2;
     if (fields.script.includes(word)) wordScore += 1;
-    // Exact word boundary bonus in name.
-    if (new RegExp(`\\b${escapeRegExp(word)}\\b`).test(fields.name)) {
+    // Exact word boundary bonus in name. Guard against pathologically long
+    // words: a huge query would otherwise blow the regex-size limit and throw.
+    if (word.length <= 100 && wordBoundaryMatch(word, fields.name)) {
       wordScore += 4;
     }
     if (wordScore === 0) return 0; // AND: this word matched nothing -> discard
@@ -49,6 +50,18 @@ export function scoreHook(hook, query) {
 
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Word-boundary containment, defensively. Never throws: even a malformed or
+ * oversized word falls back to false rather than crashing the caller.
+ */
+function wordBoundaryMatch(word, haystack) {
+  try {
+    return new RegExp(`\\b${escapeRegExp(word)}\\b`).test(haystack);
+  } catch {
+    return false;
+  }
 }
 
 /**

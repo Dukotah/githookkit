@@ -101,6 +101,18 @@ test('simple-git-hooks does not forward args for pre-commit', () => {
   assert.ok(!out.includes('"$1"'));
 });
 
+test('no hook script contains the heredoc terminator (would corrupt raw/husky/lefthook install)', () => {
+  // Every non-raw install also wraps the body in a <<'GITHOOK_EOF' heredoc.
+  // A script line that is exactly GITHOOK_EOF would silently truncate the
+  // generated snippet. Guard the whole corpus, not a sample.
+  for (const hook of hooks) {
+    assert.ok(
+      !/^GITHOOK_EOF$/m.test(hook.script),
+      `${hook.id} script contains a bare GITHOOK_EOF line`,
+    );
+  }
+});
+
 test('INSTALL_METHODS has stable ids/labels', () => {
   assert.deepEqual(
     INSTALL_METHODS.map((m) => m.id),
@@ -123,7 +135,7 @@ test('bash script embedded in raw install still passes sh -n', (t) => {
   }
   const dir = mkdtempSync(join(tmpdir(), 'ghk-embed-'));
   try {
-    for (const hook of hooks.filter((h) => h.language === 'bash').slice(0, 10)) {
+    for (const hook of hooks.filter((h) => h.language === 'bash')) {
       // Extract the heredoc body back out and re-check it.
       const out = rawInstall(hook);
       const start = out.indexOf("<<'GITHOOK_EOF'\n") + "<<'GITHOOK_EOF'\n".length;
