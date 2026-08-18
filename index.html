@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHookKit — Searchable Git Hooks Snippet Library</title>
+    <meta
+      name="description"
+      content="Filter 70+ ready-to-install git hooks by event, language, and use case — secrets prevention, commit-message enforcement, auto-formatting, test gating — with Husky, Lefthook, simple-git-hooks, and plain .git/hooks install snippets."
+    />
+    <link rel="icon" href="data/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to hooks</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9755;</span>
+          <div>
+            <h1>GitHookKit</h1>
+            <p class="tagline">
+              A searchable library of ready-to-install git hooks.
+            </p>
+          </div>
+        </div>
+        <a
+          class="gh-link"
+          href="https://github.com/Dukotah/githookkit"
+          rel="noopener"
+          >View source</a
+        >
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <p>
+          Filter <strong id="hook-count">70+</strong> genuinely useful git hooks
+          by event, language, and category. Secrets prevention, conventional
+          commits, auto-formatting, test gating, branch protection and more.
+          Every hook ships with install snippets for
+          <strong>.git/hooks</strong>, <strong>Husky v9</strong>,
+          <strong>Lefthook</strong>, and <strong>simple-git-hooks</strong>.
+          Everything runs in your browser — nothing is uploaded.
+        </p>
+      </section>
+
+      <section class="controls" aria-label="Search and filters">
+        <div class="search-row">
+          <label class="search-field">
+            <span class="visually-hidden">Search hooks</span>
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search hooks: secrets, conventional commit, prettier, test gate…"
+            />
+          </label>
+          <button id="clear-filters" type="button" class="btn-ghost">
+            Clear
+          </button>
+        </div>
+
+        <div class="examples" aria-label="Example searches">
+          <span class="examples-label">Try:</span>
+          <button class="chip" type="button" data-example="block secrets">
+            Block secrets
+          </button>
+          <button class="chip" type="button" data-example="conventional commit">
+            Conventional commits
+          </button>
+          <button class="chip" type="button" data-example="prettier format">
+            Auto-format
+          </button>
+          <button class="chip" type="button" data-example="run tests push">
+            Test gate on push
+          </button>
+        </div>
+
+        <div class="facets">
+          <fieldset class="facet" id="facet-event">
+            <legend>Event</legend>
+            <div class="facet-options"></div>
+          </fieldset>
+          <fieldset class="facet" id="facet-language">
+            <legend>Language</legend>
+            <div class="facet-options"></div>
+          </fieldset>
+          <fieldset class="facet" id="facet-category">
+            <legend>Category</legend>
+            <div class="facet-options"></div>
+          </fieldset>
+        </div>
+      </section>
+
+      <p id="result-summary" class="result-summary" role="status" aria-live="polite"></p>
+
+      <section id="results" class="results" aria-label="Matching hooks"></section>
+
+      <template id="hook-card-template">
+        <article class="card" tabindex="-1">
+          <header class="card-head">
+            <div class="card-title-row">
+              <h2 class="card-title"></h2>
+              <a class="anchor" title="Link to this hook" aria-label="Link to this hook">#</a>
+            </div>
+            <p class="card-oneliner"></p>
+            <div class="card-badges"></div>
+          </header>
+          <p class="card-notes"></p>
+          <div class="card-script">
+            <div class="script-head">
+              <span class="script-label">Hook script</span>
+              <button class="btn-copy" type="button" data-copy="script">
+                Copy script
+              </button>
+            </div>
+            <pre class="script-pre"><code class="script-code"></code></pre>
+          </div>
+          <div class="card-install">
+            <div class="install-tabs" role="tablist" aria-label="Install method"></div>
+            <div class="install-panel">
+              <div class="script-head">
+                <span class="script-label install-method-label"></span>
+                <button class="btn-copy" type="button" data-copy="install">
+                  Copy install
+                </button>
+              </div>
+              <pre class="install-pre"><code class="install-code"></code></pre>
+            </div>
+          </div>
+        </article>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          <a href="https://github.com/Dukotah" rel="noopener"
+            >MIT · Built in the open · Part of the Dukotah toolkit</a
+          >
+        </p>
+        <p class="footer-note">
+          Hooks are provided as-is. Read each hook's notes for false-positive
+          caveats before relying on it in CI.
+        </p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

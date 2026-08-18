@@ -1,0 +1,27 @@
+{
+  "name": "githookkit",
+  "version": "1.0.0",
+  "description": "Searchable library of 70+ ready-to-install git hooks with Husky, Lefthook, simple-git-hooks, and raw .git/hooks install snippets.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dukotah",
+  "homepage": "https://dukotah.github.io/githookkit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dukotah/githookkit"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gen-readme": "node scripts/gen-readme-index.mjs"
+  },
+  "keywords": [
+    "git",
+    "git-hooks",
+    "husky",
+    "lefthook",
+    "pre-commit",
+    "commit-msg",
+    "conventional-commits",
+    "secrets"
+  ]
+}
